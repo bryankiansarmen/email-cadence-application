@@ -1,0 +1,27 @@
+{
+  "name": "email-cadence-application",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "concurrently \"npm:dev:*\"",
+    "dev:web": "npm run dev -w web",
+    "dev:api": "npm run dev -w api",
+    "dev:worker": "npm run dev -w worker",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "turbo": "^1.11.3",
+    "typescript": "^5.3.3"
+  },
+  "overrides": {
+    "glob": "^11.0.0",
+    "webpack": "^5.104.0"
+  }
+}
